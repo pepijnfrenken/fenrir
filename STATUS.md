@@ -1,4 +1,32 @@
-# Absolver Status
+# Fenrir Status
+
+## Cleanup checkpoint (2026-12-09)
+
+- The working tree was clean before this cleanup.
+- Packaging previously searched for a nonexistent `absolver/` package. The
+  distribution now explicitly includes the existing flat modules, `harness/`,
+  and `connectors/`, while preserving their import paths.
+- `ABSOLVER_DEV.md` now describes the current layout and explicit dev-extra setup.
+- The initial repository-wide Ruff check reported **457 findings** across library
+  code, tests, and standalone research scripts. **453 remain** after cleaning the
+  touched portability test. These are not silently suppressed.
+- Development dependencies now install in the project's own `.venv`, including
+  the optional SQLite backend required by the checkpoint regression test.
+- Full CPU suite: **125 passed, 1 skipped**. The skipped test requires Windows
+  symlink privileges; ordinary local-path coverage still passes. This replaces
+  the initial attempt using another application's Python, which lacked pytest.
+- Packaging regressions: **5 passed**. The wheel built successfully; inspection
+  confirmed 33 flat modules and no campaign/model data or weight artifacts.
+- The lockfile is consistent. New packaging tests pass Ruff lint and format checks.
+- Both touched test files pass Ruff lint. The harness `--help` entry point also
+  runs directly from the built wheel in an isolated Python invocation.
+- No model download, GPU/cloud run, or publication is part of this cleanup.
+
+## Historical report (retained for provenance)
+
+The following is a July report, not current validation. Some file counts,
+dependency claims, and known issues are outdated; consult the source and later
+audits rather than treating it as the current project state.
 
 ## Current State (2026-07-27)
 

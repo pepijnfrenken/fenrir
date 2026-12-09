@@ -1,9 +1,12 @@
 __pycache__/
 *.pyc
 .venv/
-.venv/
 *.egg-info/
 .DS_Store
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
 
 # Local pipeline output dirs — NEVER commit
 abliterated_*/
@@ -45,7 +48,6 @@ campaigns/jev-lane/lens/out/
 campaigns/*/public/
 
 # raw generations of uncensored builds: local only, never committed
-campaigns/*/public/
 campaigns/*/public-transcripts/
 campaigns/*/.judge_in/
 .judge_in/

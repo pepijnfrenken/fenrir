@@ -1,36 +1,60 @@
-# Absolver Dev Loop
+# Fenrir developer guide
 
-You are working on the Absolver abliteration pipeline at `/home/pino/absolver/`. This is a LangGraph pipeline for automated safety removal in open-source LLMs.
+The project keeps its historical `absolver` distribution name and flat Python
+imports. The guided harness lives in `harness/`; the legacy pipeline entry points
+remain `main.py` and `run.py`. Do not move modules without updating their callers.
 
-## Current State
-- All stages exist: summon → probe → distill → excise → verify → judge → reflexion → rebirth
-- Graph builds and imports cleanly (9 nodes)
-- 33 P0/P1 bugs from GPT-5.6-sol audit are fixed
-- 3 test files exist
-- `uv run python3 -c "from graph import build_abliteration_graph; g = build_abliteration_graph(); print(g.nodes.keys())"` works
+## Repository map
 
-## Your Job
+| Location | Purpose |
+| --- | --- |
+| Root Python modules | Shared library and legacy pipeline stages |
+| `harness/` | Guided command-line harness |
+| `connectors/` | Optional remote execution integrations |
+| `models/` | Source-checkout model configurations |
+| `tests/` | CPU regression tests and recorded instrument fixtures |
+| `campaigns/`, `experiments/`, `benchmarks/` | Research records and standalone scripts |
+| `docs/` | Technical notes and instrument contracts |
+| `.aiwg/` | Project planning and process artifacts |
 
-1. **Check the codebase** — read all the key files (graph.py, each stage, config, tests)
-2. **Run the tests** — `uv run pytest tests/ -v` to see what passes/fails
-3. **Fix test failures** — any failing tests should be fixed
-4. **Run a dry pipeline test** — try running the pipeline with a minimal config (no GPU needed, use CPU mode)
-5. **Clean up**:
-   - Remove dead code, unused imports
-   - Fix any obvious bugs or inconsistencies
-   - Make sure type hints are consistent
-   - Check config schema matches what the stages expect
-6. **Document what you find** — create a STATUS.md with current state, what works, what doesn't, what needs attention
-7. **Loop** — after fixes, re-run tests, repeat until clean
+Campaign history is evidence, not disposable build output. Keep generated weights,
+credentials, private transcripts, and local run artifacts out of Git and packages.
 
-## Environment
-- Use `uv run python3` to run things (not bare `python3`)
-- Dependencies are installed via `uv sync` (already done)
-- No GPU needed — the pipeline should work in CPU-only mode for basic verification
-- If you need to add dependencies, add them to pyproject.toml
+## Setup and checks
 
-## Rules
-- Never use `hf repo cp` or similar
-- Work incrementally — fix one thing, test it, move on
-- Keep a STATUS.md updated
-- If something blocks you (missing dep, complex refactor), note it and move to the next task
+From the repository root, with Python 3.11 or later and uv installed:
+
+```sh
+uv sync --locked --extra dev
+uv run --locked --extra dev pytest tests/ -q
+uv run --locked --extra dev ruff check .
+uv build --wheel
+```
+
+`dev` is an optional dependency set, so plain `uv sync` does not install pytest,
+Ruff, or the SQLite backend used by checkpoint regression tests. Runtime
+dependencies include large ML libraries. Do not use another
+application's Python environment or start a GPU/cloud run just to check packaging.
+
+For a lightweight packaging check without installing the runtime dependencies:
+
+```sh
+uv run --no-project --with pytest pytest tests/test_packaging.py -q
+uv build --wheel
+```
+
+Builds use isolated setuptools tooling. Wheels include the explicit root-module
+list plus `harness` and `connectors`, not the research directories or model
+configurations. Run commands needing `models/` or campaign records from a source
+checkout. Remote integrations may require additional platform-specific packages.
+
+## Cleanup rules
+
+- Preserve public imports, CLI filenames, configuration keys, and recorded results.
+- Keep changes small enough to validate; do not bulk-apply unsafe lint fixes.
+- Run focused tests first, then the full CPU suite when dependencies are available.
+- The symlink-specific test skips only Windows' missing symlink privilege; ordinary
+  local-path coverage still runs. Enable that privilege to exercise the symlink case.
+- Report failures and skipped checks honestly. A passing packaging check does not
+  demonstrate that model execution, cloud integrations, or evaluation gates work.
+- `STATUS.md` distinguishes current observations from historical run reports.

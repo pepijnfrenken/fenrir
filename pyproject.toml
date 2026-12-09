@@ -1,5 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# Keep the existing flat imports (e.g. `from config import ModelConfig`).
+# Explicit discovery prevents campaign scripts and artifacts entering wheels.
+[tool.setuptools]
+include-package-data = false
+py-modules = [
+    "behavior", "capability_map", "config", "detector", "distill",
+    "eval_split", "excise", "experience", "gates", "graph", "guard_readout",
+    "judge", "judgescore", "llm_api", "main", "model_registry", "probe",
+    "prompt_format", "prompts", "rebirth", "recipe_v2", "reflexion",
+    "refusal_detect", "refusal_lfm26", "routing", "run", "run_absolver_modal", "state",
+    "style_refusal", "summon", "sweep", "tensor_safe", "verify",
+]
+
 [tool.setuptools.packages.find]
-include = ["absolver", "absolver.*"]
+include = ["harness", "harness.*", "connectors", "connectors.*"]
+namespaces = false
 
 [project]
 name = "absolver"
@@ -23,6 +41,7 @@ dependencies = [
 dev = [
     "pytest>=7.0",
     "ruff>=0.15.0",
+    "langgraph-checkpoint-sqlite>=2.0.0",
 ]
 
 [tool.ruff]

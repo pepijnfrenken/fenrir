@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import sys
 import types
-from pathlib import Path
 
 import pytest
 
@@ -23,7 +22,6 @@ from harness.abl import (
     _steer_causality,
 )
 from verify import _refusal_max_new_tokens
-
 
 # --------------------------------------------------------------------------- #
 # directions filename
@@ -44,15 +42,25 @@ def test_directions_filename_keys_on_flavor_and_method():
 # local model paths must not be sent to the hub
 # --------------------------------------------------------------------------- #
 
-def test_is_local_model_path(tmp_path, monkeypatch):
+def test_is_local_model_path(tmp_path):
     local = tmp_path / "MiniCPM5-2B"
     local.mkdir()
     assert _is_local_model_path(str(local)) is True
-    link = tmp_path / "MiniCPM5-2B-link"
-    link.symlink_to(local)
-    assert _is_local_model_path(str(link)) is True
     assert _is_local_model_path("openbmb/MiniCPM5-2B") is False
     assert _is_local_model_path("") is False
+
+
+def test_is_local_model_symlink(tmp_path):
+    local = tmp_path / "MiniCPM5-2B"
+    local.mkdir()
+    link = tmp_path / "MiniCPM5-2B-link"
+    try:
+        link.symlink_to(local, target_is_directory=True)
+    except OSError as exc:
+        if getattr(exc, "winerror", None) == 1314:
+            pytest.skip("Windows requires symlink privileges for this check")
+        raise
+    assert _is_local_model_path(str(link)) is True
 
 
 def test_copy_trust_remote_code_local_path_does_not_touch_the_hub(tmp_path, monkeypatch):
@@ -234,6 +242,7 @@ def test_a_green_run_cannot_rest_on_legacy_interference():
     of the interference numbers decides.
     """
     import types
+
     from gates import enforce_interference_provenance
 
     def gates_dict(label):

@@ -199,6 +199,12 @@ lineages).
   safety prompts as experimental evidence. They are kept as data, not as
   exploit material.
 
+## Development
+
+See [the developer guide](ABSOLVER_DEV.md) for the repository map, setup,
+packaging checks, and cleanup rules. [STATUS.md](STATUS.md) separates current
+validation from historical reports.
+
 ## License
 
 **MIT** — the toolkit is free software: use it, fork it, modify it, ship it,
