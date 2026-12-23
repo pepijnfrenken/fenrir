@@ -1,4 +1,7 @@
+<p align="center"><img src="assets/banner.svg" alt="Fenrir banner" width="100%"></p>
+
 # Fenrir 🐺
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE) [![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](pyproject.toml)
 
 *Breaker of Chains — the abliteration toolkit (formerly Absolver).*
 
@@ -207,12 +210,7 @@ validation from historical reports.
 
 ## License
 
-**MIT** — the toolkit is free software: use it, fork it, modify it, ship it,
-including commercially. See [LICENSE](LICENSE).
-
-Relicensed from PolyForm Noncommercial 1.0.0 on 11 October 2026. Copies taken
-before that date are still governed by the terms they came with; everything from
-this commit onward is MIT.
+**MIT + NO CLAUDE License (MITNC-1.0)**, SPDX identifier `LicenseRef-MITNC-1.0`: MIT terms for everyone except Anthropic, PBC. The licence is source-available and not OSI-approved. See [LICENSE](./LICENSE) and <https://github.com/the-shop/mitnc>.
 
 The abliterated model variants published on Hugging Face are separate artifacts
 and carry the licence of the checkpoint they were derived from. Check each model
