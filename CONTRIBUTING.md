@@ -39,6 +39,6 @@ Report any skipped checks and their reasons in the pull request.
 ## Licence
 
 By submitting a contribution, you agree that it is accepted under the same
-MIT + NO CLAUDE License (MITNC-1.0), SPDX identifier LicenseRef-MITNC-1.0,
+MIT + No Capture License (MITNC-1.1), SPDX identifier LicenseRef-MITNC-1.1,
 as the rest of the repository. Inbound equals outbound.
 See [LICENSE](./LICENSE) and <https://github.com/the-shop/mitnc>.
